@@ -1,692 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Personal Website" />
+  <meta name="description" content="Giorgos Zachariadis — AI Engineer at PwC Greece" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-
-  <script src="https://kit.fontawesome.com/fa62c117c7.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
   <title>Giorgos Zachariadis</title>
-  <!-- Add this inside the <header> or wherever you want the profile photo to appear -->
-
-
 </head>
+<body id="top">
 
-<body class="light" id="top">
-  <header class="header center">
-    <h3>
-      <a href="" class="link">GZ.</a>
-    </h3>
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#hero" class="nav-logo">GZ</a>
+    <div class="nav-links">
+      <a href="posts/" class="nav-link">Posts</a>
+      <a href="#experience" class="nav-link">Work</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+    <button class="theme-toggle" aria-label="toggle theme" id="themeToggle">
+      <span class="theme-icon">◐</span>
+    </button>
+  </nav>
 
-    <nav class="nav center">
-      <ul class="nav__list center">
-        <li class="nav__list-item">
-          <a class="link--nav posts-link" href="posts/">posts</a>
-        </li>
-        <li class="nav__list-item">
-          <a class="link link--nav" href="#experience">experience</a>
-        </li>
-        <li class="nav__list-item">
-          <a class="link link--nav" href="#education">education</a>
-        </li>
-        <li class="nav__list-item">
-          <a class="link link--nav" href="#publications">research & publication</a>
-        </li>
-        <li class="nav__list-item">
-          <a class="link link--nav" href="#certifications">certifications</a>
-        </li>
-        <li class="nav__list-item">
-          <a class="link link--nav" href="#projects">projects</a>
-        </li>
-        <li class="nav__list-item">
-          <a class="link link--nav" href="#skills">skills</a>
-        </li>
-        <li class="nav__list-item">
-          <a class="link link--nav" href="#contact">Contact</a>
-        </li>
-      </ul>
+  <!-- PANEL 1 — HERO -->
+  <section class="panel" id="hero">
+    <div class="panel-inner">
+      <div class="eyebrow">Athens, Greece · AI Engineer @ PwC · 7+ Agentic Systems in Production</div>
+      <h1 class="panel-headline">
+        <span class="line">Building</span>
+        <span class="line accent">intelligent</span>
+        <span class="line">systems.</span>
+      </h1>
+      <p class="panel-sub">
+        Giorgos Zachariadis. AI Engineer at PwC Greece — 7+ agentic systems shipped to production using LangGraph and Azure AI. Specialising in multi-agent orchestration, RAG, LLMOps, and cloud-native MLOps.
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="cta-btn">Explore my work</a>
+        <a href="assets/resume.pdf" class="cta-ghost">Resume ↗</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/zaaachos" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/zachariadisgs" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://scholar.google.gr/citations?user=1lbCoTAAAAAJ" class="social-link" aria-label="Scholar">
+          <svg width="1em" height="1em" viewBox="0 0 512 512" fill="currentColor"><path d="M390.9 298.5c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64 1.7-3.6 3.6-7.2 5.6-10.7 4.4-7.6 9.4-14.7 15-21.3 27.4-32.6 68.5-53.3 114.4-53.3 33.6 0 64.6 11.1 89.6 29.9 9.1 6.9 17.4 14.7 24.8 23.5 5.6 6.6 10.6 13.8 15 21.3 2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7 256 0l256 202.7-94.7 77z"/></svg>
+        </a>
+        <a href="https://twitter.com/zachooos" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://stackoverflow.com/users/14196193/zaaachos" class="social-link" aria-label="StackOverflow"><i class="fab fa-stack-overflow"></i></a>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+    <div class="panel-bg-text" aria-hidden="true">AI</div>
+  </section>
 
-      <button type="button" aria-label="toggle theme" class="btn btn--icon">
-        <i aria-hidden="true" id="btn-theme" class="fas fa-moon"></i>
-      </button>
+  <!-- PANEL 2 — AI -->
+  <section class="panel panel-alt" id="ai">
+    <div class="panel-inner panel-split">
+      <div class="split-label">
+        <span class="section-num">01</span>
+        <span class="section-tag">Core Focus</span>
+      </div>
+      <div class="split-content">
+        <h2 class="panel-headline-md">
+          <span class="line">Multi-agent AI.</span>
+          <span class="line accent">Observed. Traced.</span>
+        </h2>
+        <p class="panel-body">
+          At PwC Greece I design and ship production agentic systems end-to-end — from architecture to deployment. 7+ LangGraph-powered multi-agent pipelines live in production, with full LLMOps and MLOps practices: every run is traced, every model is versioned, every deployment is automated.
+        </p>
+        <ul class="panel-list">
+          <li>LangGraph supervisor + worker topologies with persistent state via PostgreSQL</li>
+          <li>LiteLLM for unified LLM gateway — model routing, fallbacks, and cost tracking</li>
+          <li>RAG pipelines with Qdrant, Azure AI Search &amp; hybrid retrieval</li>
+          <li>Agentic tool-use: web search, SQL queries, DAX execution in Power BI, code execution, document parsing</li>
+          <li>Full agentic observability &amp; traceability — LLM traces, token usage, latency, tool call chains</li>
+          <li>MLflow for LLMOps &amp; MLOps — experiment tracking, model registry, run comparison, lineage</li>
+          <li>Fully containerised delivery: Docker · Azure Container Apps · Azure DevOps CI/CD</li>
+          <li>Leading the PwC Greece Python Community</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel-bg-text" aria-hidden="true">MLOps</div>
+  </section>
 
-      <button type="button" aria-label="toggle navigation" class="btn btn--icon nav__hamburger">
-        <i aria-hidden="true" class="fas fa-bars"></i>
-      </button>
-    </nav>
-  </header>
+  <!-- PANEL 4 — EXPERIENCE -->
+  <section class="panel panel-alt" id="experience">
+    <div class="panel-inner">
+      <div class="eyebrow">Work History</div>
+      <h2 class="panel-headline-sm">Experience</h2>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-period">Apr 2024 – Now</span>
+            <span class="exp-dot"></span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-role"><strong>AI Engineer</strong> <span class="exp-at">@ PwC Greece</span></h3>
+            <div class="exp-sub">
+              <div class="exp-sub-item">
+                <span class="exp-sub-level">| <strong>Senior Associate</strong> &nbsp;·&nbsp; Jul 2026 – Now</span>
+                <p>Continuing to build and expand PwC Greece’s AI product portfolio — scaling the hospitality and sustainability platforms and leading new product initiatives across sectors. Driving end-to-end delivery of agentic systems for international client engagements, architecting LangGraph pipelines with PostgreSQL state persistence and LiteLLM model routing. Full LLMOps observability via MLflow — LLM traces, token budgets, latency metrics, and model lineage tracked end-to-end. Supervising and mentoring junior AI engineers, setting technical standards for agentic development across the practice.</p>
+                <div class="exp-tags">
+                  <span>LangGraph</span><span>LiteLLM</span><span>PostgreSQL</span><span>MLflow</span><span>LLMOps</span><span>Azure AI Foundry</span><span>Qdrant</span><span>FastAPI</span><span>Docker</span>
+                </div>
+              </div>
+              <div class="exp-sub-item">
+                <span class="exp-sub-level">| <strong>Associate</strong> &nbsp;·&nbsp; Apr 2024 – Jun 2026</span>
+                <p>Designed and delivered PwC Greece’s AI products in the <strong>hospitality</strong> and <strong>ESG &amp; sustainability</strong> sectors, end-to-end from zero to production. Architected a cloud-native ML orchestration platform with async execution, autoscaling, and experiment tracking. Implemented end-to-end ML pipelines on Microsoft Fabric with AutoML and model lifecycle management. Delivered scalable REST APIs following MLOps and DevOps best practices for public sector clients. Lead of the PwC Greece Python Community.</p>
+                <div class="exp-tags">
+                  <span>LangGraph</span><span>LiteLLM</span><span>Microsoft Fabric</span><span>AutoML</span><span>Azure</span><span>MLflow</span><span>FastAPI</span><span>Docker</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-period">Feb 2023 – Apr 2024</span>
+            <span class="exp-dot"></span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-role">Software Engineer <span class="exp-at">@ PPC S.A.</span></h3>
+            <p>Sole Java Spring developer for the Energy Trading Unit. ETL pipelines and decision-making dashboards for 100+ users.</p>
+            <div class="exp-tags">
+              <span>Java Spring</span><span>Primefaces</span><span>Plotly</span>
+            </div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-period">Apr 2022 – Oct 2022</span>
+            <span class="exp-dot"></span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-role">Data Science Intern <span class="exp-at">@ Augmenta</span></h3>
+            <p>Agricultural optimization with scikit-learn &amp; OpenCV for 250+ farmers. Crop damage prediction and logistics tooling.</p>
+            <div class="exp-tags">
+              <span>scikit-learn</span><span>OpenCV</span><span>Python</span>
+            </div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-meta">
+            <span class="exp-period">Oct 2021 – Oct 2022</span>
+            <span class="exp-dot"></span>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-role">ML Researcher <span class="exp-at">@ AUEB NLP Group</span></h3>
+            <p>Medical Image Captioning research using CNNs, RNNs, Transformers. Led ImageCLEFmedical Caption — 1st &amp; 2nd place globally.</p>
+            <div class="exp-tags">
+              <span>PyTorch</span><span>TensorFlow</span><span>HuggingFace</span><span>NLP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-bg-text" aria-hidden="true">WORK</div>
+  </section>
 
+  <!-- PANEL 5 — PROJECTS -->
+  <section class="panel" id="projects">
+    <div class="panel-inner">
+      <div class="eyebrow">Selected Projects</div>
+      <h2 class="panel-headline-sm">Built things.</h2>
+      <div class="proj-grid">
+        <a href="https://github.com/zaaachos/GenAI-RAG-Agent" class="proj-card" target="_blank" rel="noopener">
+          <div class="proj-num">01</div>
+          <h3 class="proj-name">PumpRAG</h3>
+          <p class="proj-desc">GenAI RAG agent for gym Q&amp;A. NLP + retrieval architecture on Azure + Pinecone.</p>
+          <div class="proj-stack">Python · OpenAI · Azure · Pinecone · FastAPI</div>
+          <span class="proj-arrow">↗</span>
+        </a>
+        <a href="https://github.com/zaaachos/Thesis-Diagnostic-Captioning" class="proj-card" target="_blank" rel="noopener">
+          <div class="proj-num">02</div>
+          <h3 class="proj-name">Diagnostic Captioning</h3>
+          <p class="proj-desc">BSc thesis — 1st &amp; 2nd at ImageCLEFmedical 2022. Medical image captioning with Transformers.</p>
+          <div class="proj-stack">PyTorch · TensorFlow · HuggingFace</div>
+          <span class="proj-arrow">↗</span>
+        </a>
+        <a href="https://zaaachos-overfitleveli.hf.space/obesityRiskForm" class="proj-card" target="_blank" rel="noopener">
+          <div class="proj-num">03</div>
+          <h3 class="proj-name">Overfit Level I</h3>
+          <p class="proj-desc">Obesity risk prediction with SHAP explainability. Live on Hugging Face Spaces.</p>
+          <div class="proj-stack">scikit-learn · XGBoost · SHAP · Docker</div>
+          <span class="proj-arrow">↗</span>
+        </a>
+        <a href="https://github.com/nevwalkalone/Tournaments-Management-App" class="proj-card" target="_blank" rel="noopener">
+          <div class="proj-num">04</div>
+          <h3 class="proj-name">Tournament Manager</h3>
+          <p class="proj-desc">Android app for basketball &amp; football tournaments. MVP pattern, JUnit tested.</p>
+          <div class="proj-stack">Java · Android · JUnit · MVP</div>
+          <span class="proj-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="panel-bg-text" aria-hidden="true">CODE</div>
+  </section>
 
+  <!-- PANEL 6 — SKILLS -->
+  <section class="panel panel-alt" id="skills">
+    <div class="panel-inner panel-split">
+      <div class="split-label">
+        <span class="section-num">02</span>
+        <span class="section-tag">Tech Stack</span>
+      </div>
+      <div class="split-content">
+        <h2 class="panel-headline-md">
+          <span class="line">Tools of</span>
+          <span class="line accent">the trade.</span>
+        </h2>
+        <div class="skill-cols">
+          <div class="skill-col">
+            <h4 class="skill-col-title">Agentic &amp; AI</h4>
+            <div class="skill-pills">
+              <span>LangGraph</span><span>LangChain</span><span>LiteLLM</span><span>MLflow</span><span>LLMOps</span><span>PyTorch</span><span>HuggingFace</span><span>scikit-learn</span><span>OpenCV</span>
+            </div>
+          </div>
+          <div class="skill-col">
+            <h4 class="skill-col-title">Cloud &amp; Infra</h4>
+            <div class="skill-pills">
+              <span>Azure</span><span>AWS</span><span>Docker</span><span>Azure DevOps</span><span>DevContainers</span><span>Linux</span><span>Git</span>
+            </div>
+          </div>
+          <div class="skill-col">
+            <h4 class="skill-col-title">Languages &amp; Frameworks</h4>
+            <div class="skill-pills">
+              <span>Python</span><span>FastAPI</span><span>Django</span><span>Java</span><span>Spring Boot</span><span>Kotlin</span><span>R</span>
+            </div>
+          </div>
+          <div class="skill-col">
+            <h4 class="skill-col-title">Data</h4>
+            <div class="skill-pills">
+              <span>PostgreSQL</span><span>MS SQL</span><span>MongoDB</span><span>Qdrant</span><span>Pandas</span><span>Numpy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-bg-text" aria-hidden="true">STACK</div>
+  </section>
 
+  <!-- PANEL 7 — CERTS -->
+  <section class="panel" id="certifications">
+    <div class="panel-inner">
+      <div class="eyebrow">Certifications</div>
+      <h2 class="panel-headline-sm">Certified.</h2>
+      <div class="cert-list">
+        <a href="https://learn.microsoft.com/en-us/users/giorgoszachariadis/credentials/1b29467b357917c4" class="cert-item" target="_blank">
+          <span class="cert-badge microsoft">MS</span>
+          <span class="cert-name">Azure Data Fundamentals DP-900</span>
+          <span class="cert-date">Feb 2026</span>
+          <span class="cert-arrow">↗</span>
+        </a>
+        <a href="https://train.qdrant.dev/certificate/QDRANT-5953D812" class="cert-item" target="_blank">
+          <span class="cert-badge qdrant">QD</span>
+          <span class="cert-name">Qdrant Essentials</span>
+          <span class="cert-date">Jan 2026</span>
+          <span class="cert-arrow">↗</span>
+        </a>
+        <a href="https://www.credly.com/badges/85be6604-fd6b-44c1-818f-f10ac284e343" class="cert-item" target="_blank">
+          <span class="cert-badge aws">AWS</span>
+          <span class="cert-name">Cloud Practitioner CLF-C02</span>
+          <span class="cert-date">Sep 2025</span>
+          <span class="cert-arrow">↗</span>
+        </a>
+        <a href="https://learn.microsoft.com/en-us/users/giorgoszachariadis/credentials/a6e074129693c678" class="cert-item" target="_blank">
+          <span class="cert-badge microsoft">MS</span>
+          <span class="cert-name">Azure AI Engineer Associate AI-102</span>
+          <span class="cert-date">Apr 2025</span>
+          <span class="cert-arrow">↗</span>
+        </a>
+        <a href="https://learn.microsoft.com/api/credentials/share/en-us/GiorgosZachariadis/A1F67729A8DE40E9?sharingId=35F5501D20C568ED" class="cert-item" target="_blank">
+          <span class="cert-badge microsoft">MS</span>
+          <span class="cert-name">Azure AI Fundamentals AI-900</span>
+          <span class="cert-date">Apr 2024</span>
+          <span class="cert-arrow">↗</span>
+        </a>
+        <a href="https://learn.microsoft.com/api/credentials/share/en-us/GiorgosZachariadis/D6727032EA2B27CE?sharingId=35F5501D20C568ED" class="cert-item" target="_blank">
+          <span class="cert-badge microsoft">MS</span>
+          <span class="cert-name">Azure Fundamentals AZ-900</span>
+          <span class="cert-date">Aug 2024</span>
+          <span class="cert-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="panel-bg-text" aria-hidden="true">CERT</div>
+  </section>
 
+  <!-- PANEL 8 — EDUCATION + RESEARCH -->
+  <section class="panel panel-alt" id="education">
+    <div class="panel-inner panel-split">
+      <div class="split-label">
+        <span class="section-num">03</span>
+        <span class="section-tag">Education</span>
+      </div>
+      <div class="split-content">
+        <h2 class="panel-headline-md">
+          <span class="line">Where it</span>
+          <span class="line accent">all started.</span>
+        </h2>
+        <div class="edu-block">
+          <h3 class="edu-degree">B.Sc. Informatics</h3>
+          <p class="edu-school">Athens University of Economics and Business</p>
+          <p class="edu-detail">Oct 2018 – Oct 2022 &nbsp;·&nbsp; Grade: <strong>8.15/10</strong> (Top 4%)</p>
+          <p class="edu-detail">Major: Artificial Intelligence &amp; Data Systems</p>
+          <p class="edu-detail">Member of the <a href="http://nlp.cs.aueb.gr/">NLP Group</a></p>
+        </div>
+        <div class="pub-block">
+          <h4 class="pub-label">Publication</h4>
+          <a href="http://ceur-ws.org/Vol-3180/paper-101.pdf" class="pub-link" target="_blank">
+            AUEB NLP Group at ImageCLEFmedical Caption 2022
+            <span class="pub-tag">1st &amp; 2nd place</span>
+            ↗
+          </a>
+        </div>
+        <div class="recognition-block">
+          <h4 class="pub-label">Recognition &amp; Impact</h4>
+          <div class="recognition-stats">
+            <div class="rec-stat"><span class="rec-n">1st</span><span class="rec-l">ImageCLEF 2022 — international medical AI, 10 global teams</span></div>
+            <div class="rec-stat"><span class="rec-n">7+</span><span class="rec-l">Agentic systems shipped to production</span></div>
+            <div class="rec-stat"><span class="rec-n">6</span><span class="rec-l">Cloud certifications</span></div>
+            <div class="rec-stat"><span class="rec-n">250+</span><span class="rec-l">Farmers impacted at Augmenta</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-bg-text" aria-hidden="true">EDU</div>
+  </section>
+
+  <!-- PANEL 9 — BEYOND CODE -->
+  <section class="panel" id="beyond">
+    <div class="keys-bg" aria-hidden="true">
+      <span class="key-float">⌘</span>
+      <span class="key-float">⇧</span>
+      <span class="key-float">fn</span>
+      <span class="key-float">⌥</span>
+      <span class="key-float">ESC</span>
+      <span class="key-float">↵</span>
+      <span class="key-float">⌃</span>
+      <span class="key-float">⇥</span>
+      <span class="key-float">⌫</span>
+      <span class="key-float">⇪</span>
+    </div>
+    <div class="panel-inner">
+      <div class="eyebrow">Off the clock</div>
+      <h2 class="panel-headline">
+        <span class="line">🏀 &nbsp;Court.</span>
+        <span class="line accent">🏋️ &nbsp;Gym.</span>
+        <span class="line keychron-line">⌨️ &nbsp;Keychron.</span>
+        <span class="line">🤖 &nbsp;Code.</span>
+      </h2>
+      <p class="panel-sub">
+        Basketball and the gym keep me sharp. The Keychron K2 gives me the satisfying clacks. Nights are for building AI agents and exploring what's possible next.
+      </p>
+    </div>
+    <div class="panel-bg-text" aria-hidden="true">LIFE</div>
+  </section>
+
+  <!-- PANEL 10 — CONTACT -->
+  <section class="panel panel-contact" id="contact">
+    <div class="panel-inner">
+      <div class="eyebrow">Based in Athens · Available worldwide</div>
+      <h2 class="panel-headline">
+        <span class="line">Let's build</span>
+        <span class="line accent">something</span>
+        <span class="line">great.</span>
+      </h2>
+      <div class="contact-actions">
+        <a href="mailto:zachariadis.gs@gmail.com" class="cta-btn">Send an email ↗</a>
+        <a href="https://www.linkedin.com/in/zachariadisgs" class="cta-ghost" target="_blank">LinkedIn ↗</a>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <span>© 2026 Giorgos Zachariadis</span>
+      <a href="posts/" class="footer-link">Posts</a>
+      <a href="https://github.com/zaaachos" class="footer-link" target="_blank">GitHub</a>
+    </footer>
+    <div class="panel-bg-text" aria-hidden="true">GZ</div>
+  </section>
+
+  <script src="./script.js"></script>
 </body>
-
-<main>
-  <!-- About -->
-
-  <div class="about center">
-    <div class="profile-photo">
-      <img src="assets/profile.jpg" alt="Your Name" class="profile-image">
-    </div>
-    <h1>Hi, I am <span class="about__name"></span></h1>
-    <h2 class="about__role">AI Engineer</h2>
-    <p class="about__desc">
-      AI & Machine Learning Engineer with 3+ years of experience designing and deploying intelligent, data-driven
-      systems across agronomy, energy management, biomedicine, and public sectors. At PwC, I develop and scale AI
-      solutions that combine Generative AI, multi-agent systems, and MLOps best practices to deliver measurable business
-      outcomes. My experience spans research and production engineering — from leading the ImageCLEFmedical 2022 Caption
-      Prediction Task (1st & 2nd place) to building robust, production-grade ML pipelines and AI applications. Skilled
-      in deep learning, NLP, and Generative AI, I leverage Python, SQL, Docker, and Azure to create scalable systems
-      that translate innovation into real-world impact.
-    </p>
-
-
-
-    <!-- Load library from the CDN -->
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-
-
-    <!-- Setup and start animation! -->
-    <script>
-      var typed = new Typed('.about__name', {
-        strings: ['Giorgos Zachariadis.'],
-        typeSpeed: 70,
-      });
-    </script>
-
-
-    <div class="about__contact center">
-      <a href="assets/resume.pdf">
-        <span class="btn btn--outline">Resume</span>
-      </a>
-
-      <a href="https://github.com/zaaachos" aria-label="github" class="link link--icon">
-        <i aria-hidden="true" class="fab fa-github"></i>
-      </a>
-
-      <a href="https://www.linkedin.com/in/zachariadisgs" aria-label="linkedin" class="link link--icon">
-        <i aria-hidden="true" class="fab fa-linkedin"></i>
-      </a>
-
-      <a href="https://scholar.google.gr/citations?user=1lbCoTAAAAAJ" aria-label="google" class="link link--icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512">
-          <path fill="currentColor"
-            d="M390.9 298.5s0 .1.1.1c9.2 19.4 14.4 41.1 14.4 64C405.3 445.1 338.5 512 256 512s-149.3-66.9-149.3-149.3c0-22.9 5.2-44.6 14.4-64c1.7-3.6 3.6-7.2 5.6-10.7c4.4-7.6 9.4-14.7 15-21.3c27.4-32.6 68.5-53.3 114.4-53.3c33.6 0 64.6 11.1 89.6 29.9c9.1 6.9 17.4 14.7 24.8 23.5c5.6 6.6 10.6 13.8 15 21.3c2 3.4 3.8 7 5.5 10.5zm26.4-18.8c-30.1-58.4-91-98.4-161.3-98.4s-131.2 40-161.3 98.4L0 202.7L256 0l256 202.7l-94.7 77.1z" />
-        </svg>
-      </a>
-
-      <a href="https://twitter.com/zachooos" aria-label="x" class="link link--icon">
-        <i aria-hidden="true" class="fab fa-twitter"></i>
-      </a>
-
-      <a href="https://stackoverflow.com/users/14196193/zaaachos" aria-label="stackoverflow" class="link link--icon">
-        <i aria-hidden="true" class="fab fa-stack-overflow"></i>
-      </a>
-    </div>
-  </div>
-
-
-  <!-- Experience -->
-  <section class="section experience" id="experience">
-    <h2 class="section__title">Experience <i class="fas fa-briefcase"></i></h2>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-content">
-          <div class="company-logo-container">
-            <img src="/assets/pwc.png" alt="PwC Logo" class="company-logo">
-          </div>
-          <h3 class="timeline-title">AI Engineer</h3>
-          <p class="timeline-company">
-            @ <a href="https://www.pwc.com/gr/en.html">PwC Greece</a>
-          </p>
-          <div class="timeline-details">
-            <p> I design and deploy <strong>production-ready multi-agent AI systems and RAG-based solutions</strong>
-              across multiple business use cases, enabling context-aware interactions and scalable decision-making. </p>
-            <p> I architect and implement <strong>cloud-native ML orchestration platforms</strong> with asynchronous
-              execution, autoscaling, and experiment tracking, ensuring reliable end-to-end AI workflows. </p>
-            <p> I build <strong>end-to-end machine learning pipelines</strong>, from data processing and AutoML model
-              training to deployment and lifecycle management, delivering secure and scalable solutions for enterprise
-              and public-sector applications. </p>
-            <p> I develop and optimize <strong>ML-powered REST APIs</strong>, enhancing performance and accelerating
-              analytics and operational pipelines while following MLOps and DevOps best practices. </p>
-            <p> I lead cloud solution delivery, mentor engineers, and <strong>collaborate with cross-functional
-                teams</strong> to translate complex AI concepts into actionable solutions aligned with business goals.
-            </p>
-            <p> I also lead the <strong>PwC Greece Python Community</strong>, promoting clean architecture, best
-              practices, and a culture of continuous learning. </p>
-
-
-          </div>
-
-          <p class="timeline-period">Apr 2024 - Current</p>
-        </div>
-      </div>
-
-      <div class="timeline-item timeline-item-right">
-        <div class="timeline-content">
-          <div class="company-logo-container">
-            <img src="/assets/ppc.png" alt="PwC Logo" class="company-logo">
-          </div>
-          <h3 class="timeline-title">Software Engineer</h3>
-          <p class="timeline-company">
-            @ <a href="https://www.ppcgroup.com/en/">PPC S.A.</a>
-          </p>
-          <div class="timeline-details">
-            <p>
-              Served as the sole Java Spring developer for the Energy Trading Unit at PPC, leading the design and
-              implementation of ETL pipelines.
-            </p>
-            <p>
-              Developed decision-making dashboards for <i>100+</i> users using Primefaces, Plotly, and CSS.
-          </div>
-          <p class="timeline-period">Feb 2023 - Apr 2024</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-content">
-          <div class="company-logo-container">
-            <img src="/assets/mod.png" alt="PwC Logo" class="company-logo">
-          </div>
-          <h3 class="timeline-title">IT Support Engineer</h3>
-          <p class="timeline-company">
-            @
-            <a href="https://www.mod.mil.gr/en/">Ministry of National Defense, Hellinc Army, Greece</a>
-          </p>
-          <div class="timeline-details">
-            <p>
-              Served as an IT Support Engineer, providing systems support and IT consulting.
-            </p>
-          </div>
-          <p class="timeline-period">Dec 2022 - Nov 2023</p>
-        </div>
-      </div>
-
-      <div class="timeline-item timeline-item-right">
-        <div class="timeline-content">
-          <div class="company-logo-container">
-            <img src="/assets/augmenta.png" alt="PwC Logo" class="company-logo">
-          </div>
-          <h3 class="timeline-title">Data Science Intern</h3>
-          <p class="timeline-company">
-            @ <a href="https://www.ravenind.com/">Augmenta</a>
-          </p>
-          <div class="timeline-details">
-            <p>
-              Led agricultural optimization project with scikit-learn and OpenCV, creating tools to enhance logistics
-              and mitigate crop damage for <i>250+</i> farmers.
-            </p>
-          </div>
-          <p class="timeline-period">Apr 2022 - Oct 2022</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-content">
-          <div class="company-logo-container">
-            <img src="/assets/aueb.jpg" alt="PwC Logo" class="company-logo">
-          </div>
-          <h3 class="timeline-title">Junior Machine Learning Researcher</h3>
-          <p class="timeline-company">
-            @
-            <a href="http://nlp.cs.aueb.gr/">AUEB University, NLP
-              Group</a>
-          </p>
-          <div class="timeline-details">
-            <p>
-              Conducted research on NLP, Computer Vision, and Deep Learning for medical diagnosis, using PyTorch,
-              TensorFlow, and scikit-learn for model development and evaluation.
-            </p>
-
-            <p>
-              Led the annual
-              <a href="https://www.imageclef.org/2022/medical/caption">ImageCLEFmedical Caption Task campaign</a>,
-              achieving <strong>1st</strong> and
-              <strong>2nd</strong> place in the main evaluations among 10
-              teams.
-            </p>
-          </div>
-          <p class="timeline-period">Oct 2021 - Oct 2022</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- 
-  <div class="vspace"></div> -->
-
-  <section class="section education" id="education">
-    <div class="container">
-      <h2 class="section__title">Education <i class="fas fa-graduation-cap"></i></h2>
-
-      <div class="timeline-item">
-        <div class="timeline-content">
-          <div class="education-header">
-            <div class="company-logo-container">
-              <img src="/assets/aueb.jpg" alt="AUEB Logo" class="company-logo">
-            </div>
-            <div class="education-title">
-              <h3 class="timeline-title">B.Sc. in Informatics</h3>
-              <p class="timeline-company">
-                <a href="http://nlp.cs.aueb.gr/" class="university-link">Athens University of Economics and Business</a>
-              </p>
-              <p class="timeline-period"><i class="far fa-calendar-alt"></i> Oct 2018 - Oct 2022</p>
-            </div>
-          </div>
-
-          <div class="education-details">
-            <div class="other__details">
-              <div class="detail-item">
-                <span class="detail-label"><i class="fas fa-award"></i> Achievement</span>
-                <span class="detail-content">Grade: <strong>8.15/10</strong> (Top 4% of the class)</span>
-              </div>
-
-              <div class="detail-item">
-                <span class="detail-label"><i class="fas fa-book"></i> Thesis</span>
-                <span class="detail-content">
-                  <a href="http://nlp.cs.aueb.gr/theses/g_zachariadis_bsc_thesis.pdf">
-                    Exploring Uni-modal, Cross-modal, and Multi-modal Diagnostic Captioning
-                  </a>
-                </span>
-              </div>
-
-              <div class="detail-item">
-                <span class="detail-label"><i class="fas fa-graduation-cap"></i> Major</span>
-                <span class="detail-content">Artificial Intelligence & Data Systems</span>
-              </div>
-
-              <div class="detail-item">
-                <span class="detail-label"><i class="fas fa-users"></i> Affiliation</span>
-                <span class="detail-content">Member of
-                  <a href="http://nlp.cs.aueb.gr/">Natural Language Processing (NLP) Group</a>
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section publications" id="publications">
-    <div class="container">
-      <h2 class="section__title">Research and publication <i class="fas fa-book"></i></h2>
-
-      <div class="timeline-item">
-        <div class="timeline-content">
-          <div class="company-logo-container">
-            <img src="/assets/imageclef.png" alt="PwC Logo" class="company-logo">
-          </div>
-          <h3 class="timeline-title">AUEB NLP Group at ImageCLEFmedical Caption 2022</h3>
-          <p class="timeline-company">
-
-            <a href="http://ceur-ws.org/Vol-3180/paper-101.pdf">[publication]</a> <a
-              href="https://github.com/zaaachos/Thesis-Diagnostic-Captioning">[code]</a>
-          </p>
-          <p class="other__details">
-            Placed <b>1st and 2nd</b> in <a href="https://www.imageclef.org/">ImageCLEFmedical</a>, an international
-            competitive campaign for image analysis and retrieval. <br \>
-            Researched <b>Medical Image Captioning</b> using <b>CNNs, RNNs, Transformers</b> with <b>PyTorch and
-              TensorFlow.</b>
-          </p>
-          <p class="timeline-period">2022</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- <div class="vspace"></div> -->
-
-  <!-- Certifications -->
-
-  <section class="section certifications" id="certifications">
-    <h2 class="section__title">Certifications <i class="fas fa-certificate"></i></h2>
-    <div class="certifications__grid">
-      <div class="certification">
-        <img src="/assets/auzre_fundamentals.svg" alt="Azure Data Fundamentals" class="certification__image">
-        <h3 class="certification__title">Azure Data Fundamentals DP-900</h3>
-        <p class="certification__organization">Microsoft</p>
-        <p class="certification__date">Issue Date: February, 2026</p>
-        <a href="https://learn.microsoft.com/en-us/users/giorgoszachariadis/credentials/1b29467b357917c4" class="certification__link" target="_blank">View
-          Certificate</a>
-      </div>
-      <div class="certification">
-        <img src="/assets/qdrant.png" alt="qdrant" class="certification__image">
-        <h3 class="certification__title">Qdrant Essentials Certification</h3>
-        <p class="certification__organization">Qdrant</p>
-        <p class="certification__date">Issue Date: January, 2026</p>
-        <a href="https://train.qdrant.dev/certificate/QDRANT-5953D812" class="certification__link" target="_blank">View
-          Certificate</a>
-      </div>
-      <div class="certification">
-        <img src="/assets/clfc02.png" alt="CLF C02" class="certification__image">
-        <h3 class="certification__title">Cloud Practitioner (CLF-C02)</h3>
-        <p class="certification__organization">AWS</p>
-        <p class="certification__date">Issue Date: September, 2025</p>
-        <a href="https://www.credly.com/badges/85be6604-fd6b-44c1-818f-f10ac284e343" class="certification__link"
-          target="_blank">View Certificate</a>
-      </div>
-      <div class="certification">
-        <img src="/assets/microsoft-certified-associate-badge.svg" alt="Azure AI Engineer Associate (AI-102)"
-          class="certification__image">
-        <h3 class="certification__title">Azure AI Engineer Associate (AI-102)</h3>
-        <p class="certification__organization">Microsoft</p>
-        <p class="certification__date">Issue Date: April, 2025</p>
-        <a href="https://learn.microsoft.com/en-us/users/giorgoszachariadis/credentials/a6e074129693c678"
-          class="certification__link" target="_blank">View Certificate</a>
-      </div>
-      <div class="certification">
-        <img src="/assets/auzre_fundamentals.svg" alt="Azure AI Fundamentals (AI-900)" class="certification__image">
-        <h3 class="certification__title">Azure AI Fundamentals AI-900</h3>
-        <p class="certification__organization">Microsoft</p>
-        <p class="certification__date">Issue Date: April, 2024</p>
-        <a href="https://learn.microsoft.com/api/credentials/share/en-us/GiorgosZachariadis/A1F67729A8DE40E9?sharingId=35F5501D20C568ED"
-          class="certification__link" target="_blank">View Certificate</a>
-      </div>
-      <div class="certification">
-        <img src="/assets/auzre_fundamentals.svg" alt="Azure Fundamentals (AZ-900)" class="certification__image">
-        <h3 class="certification__title">Azure Fundamentals AZ-900</h3>
-        <p class="certification__organization">Microsoft</p>
-        <p class="certification__date">Issue Date: August, 2024</p>
-        <a href="https://learn.microsoft.com/api/credentials/share/en-us/GiorgosZachariadis/D6727032EA2B27CE?sharingId=35F5501D20C568ED"
-          class="certification__link" target="_blank">View Certificate</a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Projects -->
-  <section id="projects" class="section projects">
-    <h2 class="section__title">Projects <i class="fas fa-laptop-code"></i></h2>
-    <div class="other__container">
-      I'm showcasing some of my most significant work here.
-    </div>
-    <br />
-    <div class="projects__grid">
-      <div class="project">
-        <h4>Exploring Uni-modal, Cross-modal, and Multi-modal Diagnostic Captioning</h4>
-        <p class="project__description">
-          B.Sc. Thesis Deep Learning & NLP research on Medical Image Captioning
-        </p>
-        <ul class="project__stack">
-          <li class="project__stack-item">Python</li>
-          <li class="project__stack-item">TensorFlow</li>
-          <li class="project__stack-item">PyTorch</li>
-          <li class="project__stack-item">Numpy</li>
-          <li class="project__stack-item">Pandas</li>
-          <li class="project__stack-item">NLTK</li>
-          <li class="project__stack-item">Huggingface</li>
-          <li class="project__stack-item">matplotlib</li>
-        </ul>
-
-        <a href="https://github.com/zaaachos/Thesis-Diagnostic-Captioning" aria-label="source code"
-          class="link link--icon">
-          <i aria-hidden="true" class="fab fa-github"></i>
-        </a>
-        <a href="http://nlp.cs.aueb.gr/theses/g_zachariadis_bsc_thesis.pdf" aria-label="live preview"
-          class="link link--icon">
-          <i aria-hidden="true" class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
-
-      <div class="project">
-        <h3>PumpRAG</h3>
-        <p class="project__description">
-          PumpRAG is an innovative Generative AI agent utilizing a Retrieval-Augmented Generation (RAG) architecture to
-          enhance the gym workout experience. This advanced system combines the power of natural language processing
-          with a robust retrieval mechanism to provide precise and contextually relevant responses to fitness-related
-          queries.
-        </p>
-        <ul class="project__stack">
-          <li class="project__stack-item">Python</li>
-          <li class="project__stack-item">PyTorch</li>
-          <li class="project__stack-item">OpenAI</li>
-          <li class="project__stack-item">Azure</li>
-          <li class="project__stack-item">Pinecone</li>
-          <li class="project__stack-item">FastAPI</li>
-        </ul>
-
-        <a href="https://github.com/zaaachos/GenAI-RAG-Agent" aria-label="source code" class="link link--icon">
-          <i aria-hidden="true" class="fab fa-github"></i>
-        </a>
-
-      </div>
-
-      <div class="project">
-        <h3>Overfit Level I</h3>
-        <p class="project__description">
-          A Multi-Class Prediction of Obesity Risk Machine Learning Application.
-        </p>
-        <ul class="project__stack">
-          <li class="project__stack-item">Python</li>
-          <li class="project__stack-item">scikit-learn</li>
-          <li class="project__stack-item">xgboost</li>
-          <li class="project__stack-item">Pandas</li>
-          <li class="project__stack-item">seaborn</li>
-          <li class="project__stack-item">SHAP</li>
-          <li class="project__stack-item">Flask</li>
-          <li class="project__stack-item">Docker</li>
-          <li class="project__stack-item">Huggingface Spaces</li>
-        </ul>
-
-        <a href="https://github.com/zaaachos/Overfit-level-I" aria-label="source code" class="link link--icon">
-          <i aria-hidden="true" class="fab fa-github"></i>
-        </a>
-        <a href="https://zaaachos-overfitleveli.hf.space/obesityRiskForm" aria-label="live preview"
-          class="link link--icon">
-          <i aria-hidden="true" class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
-
-      <div class="project">
-        <h4>Tournament Management Android App</h4>
-        <p class="project__description">
-          A management app for amateur football & basketball tournaments, developed in Java.
-          Used modern practices such as the Model‑View‑Presenter pattern, MemoryDAO and JUnit Tests.
-        </p>
-        <ul class="project__stack">
-          <li class="project__stack-item">Java</li>
-          <li class="project__stack-item">Draw.io</li>
-          <li class="project__stack-item">JUnit</li>
-          <li class="project__stack-item">MVC</li>
-          <li class="project__stack-item">Android</li>
-          <li class="project__stack-item">UML</li>
-          <li class="project__stack-item">XML</li>
-        </ul>
-
-        <a href="https://github.com/nevwalkalone/Tournaments-Management-App" aria-label="source code"
-          class="link link--icon">
-          <i aria-hidden="true" class="fab fa-github"></i>
-        </a>
-      </div>
-
-      <div class="project">
-        <h3>Tika Toka App</h3>
-        <p class="project__description">
-          A video streaming app for Android. It follows the Publisher-Consumer model, where the creator uploads videos,
-          which can be viewed by the subscribers (similar to TikTok).
-        </p>
-        <ul class="project__stack">
-          <li class="project__stack-item">Java</li>
-          <li class="project__stack-item">Kotlin</li>
-          <li class="project__stack-item">JUnit</li>
-          <li class="project__stack-item">MVC</li>
-          <li class="project__stack-item">Android</li>
-          <li class="project__stack-item">Threads</li>
-          <li class="project__stack-item">Sockets</li>
-        </ul>
-
-        <a href="https://github.com/zaaachos/TikaTokaApp" aria-label="source code" class="link link--icon">
-          <i aria-hidden="true" class="fab fa-github"></i>
-        </a>
-
-      </div>
-
-      <div class="project">
-        <h3>Espresso machine app</h3>
-        <p class="project__description">
-          In this project we tried to make a new updated interface of a typical non-smart home espresso machine. We
-          added new functions, which current one does not have.
-          Moreover, this application addresses the visually impaired people, with voice assistant.
-        </p>
-        <ul class="project__stack">
-          <li class="project__stack-item">Java</li>
-          <li class="project__stack-item">Kotlin</li>
-          <li class="project__stack-item">JUnit</li>
-          <li class="project__stack-item">Android</li>
-          <li class="project__stack-item">Google</li>
-          <li class="project__stack-item">UML</li>
-          <li class="project__stack-item">XML</li>
-        </ul>
-
-        <a href="https://github.com/zaaachos/Espresso-machine-app" aria-label="source code" class="link link--icon">
-          <i aria-hidden="true" class="fab fa-github"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <br />
-  <br />
-  <br />
-
-
-  <!-- Skills -->
-  <section class="section skills" id="skills">
-    <h2 class="section__title">Skills <i class="fas fa-cogs"></i></h2>
-
-    <div class="skill-category">
-      <h3 class="category__title">
-        <i class="fas fa-laptop-code"></i> Programming
-      </h3>
-      <ul class="skills__list">
-        <li class="skills__list-item btn btn--plain">Python <i class="fab fa-python"></i></li>
-        <li class="skills__list-item btn btn--plain">Java <i class="fab fa-java"></i></li>
-        <li class="skills__list-item btn btn--plain">HTML/CSS<i class="fab fa-html5"></i></li>
-        <li class="skills__list-item btn btn--plain">R</li>
-        <li class="skills__list-item btn btn--plain">Kotlin</li>
-      </ul>
-    </div>
-
-    <div class="skill-category">
-      <h3 class="category__title">
-        <i class="fas fa-brain"></i> Machine Learning & AI
-      </h3>
-      <ul class="skills__list">
-        <li class="skills__list-item btn btn--plain">MLFlow</li>
-        <li class="skills__list-item btn btn--plain">FLAML</li>
-        <li class="skills__list-item btn btn--plain">AutoML</li>
-        <li class="skills__list-item btn btn--plain">LangGraph/LangChain</li>
-        <li class="skills__list-item btn btn--plain">TensorFlow</li>
-        <li class="skills__list-item btn btn--plain">PyTorch</li>
-        <li class="skills__list-item btn btn--plain">scikit-learn</li>
-        <li class="skills__list-item btn btn--plain">OpenCV</li>
-        <li class="skills__list-item btn btn--plain">Conda</li>
-        <li class="skills__list-item btn btn--plain">NLTK</li>
-        <li class="skills__list-item btn btn--plain">scipy</li>
-        <li class="skills__list-item btn btn--plain">HuggingFace</li>
-        <li class="skills__list-item btn btn--plain">Numpy</li>
-        <li class="skills__list-item btn btn--plain">Pandas</li>
-        <li class="skills__list-item btn btn--plain">matplotlib</li>
-        <li class="skills__list-item btn btn--plain">seaborn</li>
-
-      </ul>
-    </div>
-
-    <div class="skill-category">
-      <h3 class="category__title">
-        <i class="fas fa-database"></i> Database
-      </h3>
-      <ul class="skills__list">
-        <li class="skills__list-item btn btn--plain">MS SQL</li>
-        <li class="skills__list-item btn btn--plain">Oracle SQL Developer</li>
-        <li class="skills__list-item btn btn--plain">SQL Workbench</li>
-        <li class="skills__list-item btn btn--plain">MongoDB</li>
-        <li class="skills__list-item btn btn--plain">PostgreSQL</li>
-
-      </ul>
-    </div>
-
-    <div class="skill-category">
-      <h3 class="category__title">
-        <i class="fas fa-tools"></i> Tools
-      </h3>
-      <ul class="skills__list">
-        <li class="skills__list-item btn btn--plain">Azure</li>
-        <li class="skills__list-item btn btn--plain">Fabric</li>
-        <li class="skills__list-item btn btn--plain">Docker</li>
-        <li class="skills__list-item btn btn--plain">DevContainers</li>
-        <li class="skills__list-item btn btn--plain">Linux</li>
-        <li class="skills__list-item btn btn--plain">Git <i class="fab fa-git-alt"></i></li>
-        <li class="skills__list-item btn btn--plain">Poetry/uv</li>
-        <li class="skills__list-item btn btn--plain">Azure DevOps Pipelines <i class="fab fa-git-alt"></i></li>
-        <li class="skills__list-item btn btn--plain">GitHub</li>
-        <li class="skills__list-item btn btn--plain">Latex</li>
-        <li class="skills__list-item btn btn--plain">Android Studio</li>
-
-
-        <!-- Add more database-related skills here -->
-      </ul>
-    </div>
-
-    <div class="skill-category">
-      <h3 class="category__title">
-        <i class="fas fa-layer-group"></i> Frameworks
-      </h3>
-      <ul class="skills__list">
-        <li class="skills__list-item btn btn--plain">FastAPI</li>
-        <li class="skills__list-item btn btn--plain">Django</li>
-        <li class="skills__list-item btn btn--plain">Spring Boot</li>
-        <li class="skills__list-item btn btn--plain">Primefaces</li>
-        <li class="skills__list-item btn btn--plain">JavaServer Faces (JSF)</li>
-        <li class="skills__list-item btn btn--plain">Flask</li>
-        <li class="skills__list-item btn btn--plain">Selenium</li>
-
-      </ul>
-    </div>
-
-    <!-- Add more skill categories as needed -->
-  </section>
-
-  <!-- <div class="vspace"></div> -->
-
-  <!-- Contact -->
-  <section class="section contact center" id="contact">
-
-    <h2 class="section__title">Contact <i class="fas fa-envelope"></i></h2>
-    <p>Hit me up on LinkedIn or send me a direct email<br />
-      <br />
-    </p>
-    <a href="mailto:zachariadis.gs@gmail.com">
-      <span class="btn btn--outline">Email me</span>
-    </a>
-  </section>
-</main>
-
-<footer class="footer">
-  <a href="https://github.com/rajshekhar26/cleanfolio-minimal" class="link footer__link">
-    Template created by Raj Shekhar.
-  </a>
-</footer>
-
-<div class="scroll-container">
-  <div class="scroll-top">
-    <a aria-label="Scroll up" href="#top">
-      <i aria-hidden="true" class="fas fa-arrow-up"></i>
-    </a>
-  </div>
-</div>
-
-<script src="./script.js"></script>
-</body>
-
 </html>
