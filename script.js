@@ -1,124 +1,87 @@
-/* ============================================
-   GIORGOS ZACHARIADIS — Portfolio Script
-   ============================================ */
-
 document.addEventListener('DOMContentLoaded', () => {
-
-  /* ── THEME ── */
   const body = document.body;
+  const nav = document.getElementById('siteNav');
   const themeBtn = document.getElementById('themeToggle');
-  const stored = localStorage.getItem('gz-theme') || 'dark';
-  if (stored === 'light') body.classList.add('light');
+  const menuBtn = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
 
-  themeBtn.addEventListener('click', () => {
-    body.classList.toggle('light');
-    localStorage.setItem('gz-theme', body.classList.contains('light') ? 'light' : 'dark');
-  });
-
-  /* ── PROGRESS BAR ── */
-  const bar = document.createElement('div');
-  bar.className = 'progress-bar';
-  const fill = document.createElement('div');
-  fill.className = 'progress-fill';
-  bar.appendChild(fill);
-  document.body.prepend(bar);
-
-  /* ── NAV SCROLL ── */
-  const nav = document.querySelector('.nav');
-  let lastY = 0;
-
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    const doc = document.documentElement;
-    const pct = (y / (doc.scrollHeight - doc.clientHeight)) * 100;
-    fill.style.width = pct + '%';
-    nav.classList.toggle('scrolled', y > 20);
-    lastY = y;
-  }, { passive: true });
-
-  /* ── SMOOTH SCROLL for nav links ── */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  /* ── SCROLL REVEAL ── */
-  const revealEls = document.querySelectorAll(
-    '.panel-headline .line, .panel-headline-md .line, .panel-headline-sm, ' +
-    '.eyebrow, .panel-sub, .panel-body, .panel-list, ' +
-    '.hero-cta, .socials, .stats-row, .exp-item, ' +
-    '.proj-card, .cert-item, .skill-col, .edu-block, .pub-block, .contact-actions'
-  );
-
-  revealEls.forEach((el, i) => {
-    el.setAttribute('data-reveal', '');
-    el.style.transitionDelay = (i % 6) * 60 + 'ms';
-  });
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  revealEls.forEach(el => observer.observe(el));
-
-  /* ── CUSTOM CURSOR (desktop only) ── */
-  if (window.matchMedia('(pointer: fine)').matches) {
-    const dot  = document.createElement('div');
-    const ring = document.createElement('div');
-    dot.className  = 'cursor-dot';
-    ring.className = 'cursor-ring';
-    document.body.append(dot, ring);
-
-    let rx = 0, ry = 0;
-
-    document.addEventListener('mousemove', e => {
-      dot.style.left  = e.clientX + 'px';
-      dot.style.top   = e.clientY + 'px';
-      // ring lags behind
-      rx += (e.clientX - rx) * 0.12;
-      ry += (e.clientY - ry) * 0.12;
-    });
-
-    function animRing() {
-      ring.style.left = rx + 'px';
-      ring.style.top  = ry + 'px';
-      requestAnimationFrame(animRing);
-    }
-    animRing();
-
-    // Grow ring on hoverable elements
-    document.querySelectorAll('a, button, .proj-card, .cert-item, .exp-item').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        ring.style.width  = '56px';
-        ring.style.height = '56px';
-        ring.style.borderColor = 'rgba(0,212,255,0.7)';
-      });
-      el.addEventListener('mouseleave', () => {
-        ring.style.width  = '32px';
-        ring.style.height = '32px';
-        ring.style.borderColor = 'rgba(0,212,255,0.4)';
-      });
-    });
+  const storedTheme = localStorage.getItem('gz-theme');
+  if (storedTheme === 'dark') {
+    body.classList.add('dark');
   }
 
-  /* ── PANEL HEADLINE STAGGER ── */
-  // Each .line inside a headline gets a delay based on its index
-  document.querySelectorAll('.panel-headline, .panel-headline-md').forEach(headline => {
-    headline.querySelectorAll('.line').forEach((line, i) => {
-      if (line.hasAttribute('data-reveal')) {
-        line.style.transitionDelay = i * 80 + 'ms';
+  themeBtn?.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    localStorage.setItem('gz-theme', body.classList.contains('dark') ? 'dark' : 'light');
+  });
+
+  const progress = document.createElement('div');
+  progress.className = 'progress';
+  const progressFill = document.createElement('span');
+  progress.appendChild(progressFill);
+  document.body.prepend(progress);
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    const doc = document.documentElement;
+    const total = doc.scrollHeight - doc.clientHeight;
+    const pct = total > 0 ? (y / total) * 100 : 0;
+    progressFill.style.width = `${pct}%`;
+    nav?.classList.toggle('scrolled', y > 12);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const href = link.getAttribute('href');
+      const target = href ? document.querySelector(href) : null;
+      if (!target) return;
+
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      if (navLinks?.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        menuBtn?.setAttribute('aria-expanded', 'false');
       }
     });
   });
 
+  menuBtn?.addEventListener('click', () => {
+    const isOpen = navLinks?.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+
+    if (!nav.contains(target) && navLinks?.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  revealEls.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 6) * 70}ms`;
+  });
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -28px 0px' });
+
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('revealed'));
+  }
 });
