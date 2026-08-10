@@ -25,7 +25,9 @@
       <a href="#insights" class="nav-link">Writing</a>
       <a href="#contact" class="nav-link">Contact</a>
       <a href="posts/" class="nav-link nav-link-accent">Posts</a>
-      <button class="theme-toggle" aria-label="Toggle theme" id="themeToggle">Theme</button>
+      <button class="theme-toggle" aria-label="Toggle theme" id="themeToggle">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
     </div>
   </nav>
 
@@ -58,11 +60,11 @@
           <p class="signal-title">System Signal</p>
           <ul>
             <li><span>Orchestration</span><strong>LangGraph supervisor-worker topologies</strong></li>
-            <li><span>Model Gateway</span><strong>LiteLLM routing + fallback</strong></li>
+            <li><span>Model Layer</span><strong>Azure OpenAI + LiteLLM routing + fallback</strong></li>
             <li><span>Retrieval</span><strong>Hybrid RAG: Qdrant + Azure AI Search</strong></li>
             <li><span>ML Engine</span><strong>Scalable public-sector ML engine with Celery, RabbitMQ, and async task orchestration</strong></li>
-            <li><span>Observability</span><strong>MLflow + LangFuse run traceability</strong></li>
-            <li><span>Delivery</span><strong>Docker + Azure Container Apps + Azure DevOps</strong></li>
+            <li><span>Observability</span><strong>OpenTelemetry + structlog + MLflow + LangFuse traceability</strong></li>
+            <li><span>Delivery</span><strong>Docker + Terraform + CI/CD pipelines</strong></li>
           </ul>
         </aside>
       </div>
@@ -239,7 +241,7 @@
         <div class="stack-groups" data-reveal>
           <article>
             <h3>Agentic AI</h3>
-            <p>LangGraph, LangChain, LiteLLM, LLMs, RAG, Qdrant, Azure AI Search, MLflow, LangFuse, FLAML</p>
+            <p>LangGraph, LangChain, Azure OpenAI, LiteLLM, LLMs, RAG, Qdrant, Azure AI Search, MLflow, LangFuse, OpenTelemetry, structlog, FLAML</p>
           </article>
           <article>
             <h3>Cloud and Infra</h3>

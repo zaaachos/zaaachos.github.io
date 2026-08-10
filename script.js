@@ -5,14 +5,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuBtn = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
 
+  const updateThemeButton = () => {
+    if (!themeBtn) return;
+    const isDark = body.classList.contains('dark');
+    themeBtn.classList.toggle('dark', isDark);
+    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeBtn.setAttribute('aria-pressed', String(isDark));
+  };
+
   const storedTheme = localStorage.getItem('gz-theme');
   if (storedTheme === 'dark') {
     body.classList.add('dark');
   }
+  updateThemeButton();
 
   themeBtn?.addEventListener('click', () => {
     body.classList.toggle('dark');
     localStorage.setItem('gz-theme', body.classList.contains('dark') ? 'dark' : 'light');
+    updateThemeButton();
   });
 
   const progress = document.createElement('div');
