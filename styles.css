@@ -10,8 +10,14 @@
   --accent: #ff9f1c;
   --font-display: 'Sora', sans-serif;
   --font-body: 'IBM Plex Sans', sans-serif;
+  --font-sans: 'IBM Plex Sans', sans-serif;
   --nav-h: 72px;
   --shadow: 0 18px 60px rgba(16, 23, 38, 0.12);
+
+  --bg-alt: var(--surface-2);
+  --fg: var(--text);
+  --fg-muted: var(--muted);
+  --border: var(--line);
 }
 
 body.dark {
@@ -25,6 +31,11 @@ body.dark {
   --brand-strong: #85e7f0;
   --accent: #ffbf46;
   --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+
+  --bg-alt: var(--surface-2);
+  --fg: var(--text);
+  --fg-muted: var(--muted);
+  --border: var(--line);
 }
 
 * {

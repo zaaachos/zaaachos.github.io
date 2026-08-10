@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A practical guide to JFrog: what it is, how to set it up, how to use it well, repository categories, and JFrog Xray for artifact security." />
+  <meta property="og:title" content="JFrog in Practice — What It Is, How to Set It Up, and Why It Matters" />
+  <meta property="og:description" content="A practical production guide to JFrog, repository management, artifact workflows, and security scanning with JFrog Xray." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zaaachos.github.io/posts/jfrog/" />
+  <meta property="og:site_name" content="Giorgos Zachariadis" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/posts/post-styles.css" />
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+
+  <link id="prism-light" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism.css" />
+  <link id="prism-dark" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-okaidia.css" disabled />
+
+  <title>JFrog in Practice — Giorgos Zachariadis</title>
+</head>
+
+<body id="top">
+  <nav class="nav">
+    <a href="/" class="nav-logo">GZ</a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/posts/" class="nav-link">Posts</a>
+      <a href="/#experience" class="nav-link">Work</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+    </div>
+    <button class="theme-toggle" aria-label="toggle theme" id="themeToggle">
+      <span class="theme-icon">◐</span>
+    </button>
+  </nav>
+
+  <main class="post-content">
+    <nav class="breadcrumbs">
+      <a href="/">Home</a> ›
+      <a href="/posts/">Posts</a> ›
+      <span>DevOps</span> ›
+      <span>JFrog</span>
+    </nav>
+
+    <div class="post-layout">
+      <article class="blog-post">
+        <img src="/assets/jfrog.png" alt="JFrog logo" class="post-featured-image" />
+
+        <header class="post-header">
+          <h1>JFrog in Practice: What It Is, How to Set It Up, and How to Use It Well</h1>
+          <div class="post-meta">
+            <time datetime="2026-08-10">August 10, 2026</time>
+            <div id="read-time" class="read-time"></div>
+            <div class="post__tags">
+              <span class="tag">JFrog</span>
+              <span class="tag">Artifactory</span>
+              <span class="tag">DevOps</span>
+              <span class="tag">CI/CD</span>
+              <span class="tag">Security</span>
+            </div>
+          </div>
+        </header>
+
+        <section id="toc-inline" class="toc-inline"></section>
+
+        <div class="post-body">
+          <p>
+            When teams move from “it works locally” to “it has to work in production, across environments, and with multiple teams,”
+            artifact management stops being a convenience and becomes a core platform concern. This is where JFrog becomes important.
+          </p>
+
+          <p>
+            JFrog is a universal artifact management platform. In practical terms, it is the place where package artifacts,
+            container images, build outputs, and release bundles are stored, versioned, distributed, and secured. It is the system that
+            helps engineering teams move from build to deploy without chaos.
+          </p>
+
+          <p>
+            If your platform uses Docker images, Maven packages, npm modules, Python wheels, Helm charts, Terraform modules,
+            or any other software artifact, JFrog gives you a central place to manage them with governance, traceability, and cleanup.
+          </p>
+
+          <h2>What is JFrog?</h2>
+
+          <p>
+            JFrog is commonly associated with <strong>JFrog Artifactory</strong>, which is its artifact repository manager.
+            In the broader JFrog ecosystem, you also have tools for release management, distribution, and security scanning.
+          </p>
+
+          <p>
+            The core idea is straightforward: every build produces artifacts, and those artifacts must be stored in a reliable, versioned,
+            accessible, and secure registry. JFrog acts as the single source of truth for those artifacts.
+          </p>
+
+          <p>In a real engineering platform, JFrog helps with:</p>
+          <ul>
+            <li>Versioning binaries and packages from CI/CD pipelines</li>
+            <li>Hosting Docker images and container registries</li>
+            <li>Sharing dependencies across teams and environments</li>
+            <li>Managing release promotion and environment handoff</li>
+            <li>Controlling who can access which packages or repositories</li>
+            <li>Scanning artifacts for vulnerabilities and policy violations</li>
+          </ul>
+
+          <p>
+            For many teams, JFrog is the missing layer between “code is built” and “code is safely shipped.”
+          </p>
+
+          <h2>Why teams use it</h2>
+
+          <p>
+            The reason JFrog is valuable is not only that it stores packages. It creates a structured delivery model for software artifacts.
+            You can think of it as a controlled distribution layer for your build system.
+          </p>
+
+          <p>It becomes especially useful when:</p>
+          <ul>
+            <li>you have multiple repositories and multiple package ecosystems</li>
+            <li>you deploy to staging and production from fixed artifacts</li>
+            <li>you need traceability between builds, versions, and releases</li>
+            <li>you want consistent access control instead of local developer caches</li>
+            <li>you want to scan packages before they reach production</li>
+          </ul>
+
+          <h2>JFrog Artifactory: the core</h2>
+
+          <p>
+            <strong>Artifactory</strong> is the main JFrog component most teams interact with. It supports multiple package formats and acts as a
+            repository manager for binaries and metadata.
+          </p>
+
+          <p>
+            Common examples include:
+          </p>
+
+          <ul>
+            <li>Maven / Gradle artifacts</li>
+            <li>npm packages</li>
+            <li>Python wheels and source distributions</li>
+            <li>Docker images</li>
+            <li>Helm charts</li>
+            <li>Terraform modules</li>
+            <li>Generic files and release bundles</li>
+          </ul>
+
+          <p>
+            Artifactory also supports repository replication, remote proxies, caching, security policies, and access controls.
+            This makes it highly useful in larger organizations with regulated or multi-environment delivery processes.
+          </p>
+
+          <h2>How JFrog is usually used in a real pipeline</h2>
+
+          <p>
+            The usual pattern looks like this:
+          </p>
+
+          <ol>
+            <li>CI pipeline builds the software</li>
+            <li>Artifact is packaged and pushed to JFrog</li>
+            <li>JFrog validates or scans the artifact</li>
+            <li>Deployment pipeline retrieves the exact version from JFrog</li>
+            <li>Production deploys that immutable artifact</li>
+          </ol>
+
+          <p>
+            This is a very important design principle: once an artifact is stored in JFrog, it should be treated as an immutable release
+            object. That makes rollback, traceability, and auditing much easier compared to re-building from source on deployment.
+          </p>
+
+          <h2>The three main categories of repositories</h2>
+
+          <p>
+            One of the most important concepts in JFrog is that repositories are categorized by purpose. In practice, there are three main repository categories that most teams use.</p>
+
+          <h3>1. Local repositories</h3>
+
+          <p>
+            These are the repositories that hold artifacts produced by your teams or by your own CI pipeline. They are the primary internal store for your generated packages and images.
+          </p>
+
+          <p>Typical examples:</p>
+          <ul>
+            <li>docker-local</li>
+            <li>maven-local</li>
+            <li>npm-local</li>
+            <li>helm-local</li>
+            <li>generic-local</li>
+          </ul>
+
+          <p>
+            Local repositories are where your system writes artifacts after a successful build. They are the source of truth for your internal builds.
+          </p>
+
+          <h3>2. Remote repositories</h3>
+
+          <p>
+            These are proxies to external registries or package sources. Instead of each developer or pipeline going directly to the internet,
+            the system speaks to JFrog, which caches and proxies the content.
+          </p>
+
+          <p>Typical examples:</p>
+          <ul>
+            <li>dockerhub</li>
+            <li>maven-central</li>
+            <li>npmjs</li>
+            <li>pypi</li>
+            <li>helmhub or public Helm repos</li>
+          </ul>
+
+          <p>
+            This gives you central control, visibility, and caching. It is also helpful for reducing dependency drift and controlling access to public registries.
+          </p>
+
+          <h3>3. Virtual repositories</h3>
+
+          <p>
+            Virtual repositories aggregate multiple local and remote repositories under a single logical repository endpoint. This is commonly used to simplify package resolution for developers and build agents.
+          </p>
+
+          <p>Typical use:</p>
+          <ul>
+            <li>A single Maven virtual repository that combines local and remote repos</li>
+            <li>A single Docker virtual repo for multiple internal registries and mirrored upstreams</li>
+            <li>A Python virtual repository for internal packages and external indexes</li>
+          </ul>
+
+          <p>
+            Virtual repositories are the “single endpoint” pattern: developers usually only need to know one address, while JFrog resolves the actual artifact source behind the scenes.
+          </p>
+
+          <p>
+            This is one of the most useful JFrog abstractions, because it reduces complexity for consumers and lets the platform manage routing and policy.
+          </p>
+
+          <h2>How to set up JFrog</h2>
+
+          <p>
+            There are several ways to run JFrog depending on the maturity of the environment. The most common approaches are:
+          </p>
+
+          <ul>
+            <li>JFrog Cloud / SaaS</li>
+            <li>Self-hosted with Docker</li>
+            <li>Self-hosted with Kubernetes / Helm</li>
+            <li>Enterprise deployment in a private cloud or data center</li>
+          </ul>
+
+          <h3>Option 1: Simple local setup with Docker</h3>
+
+          <p>
+            For learning or testing, a Docker-based setup is the simplest route. JFrog provides containerized deployment patterns that can get you up quickly.
+          </p>
+
+          <pre><code class="language-bash">docker run -d --name jfrog-artifactory \
+  -p 8081:8081 \
+  -p 8082:8082 \
+  -v jfrog_data:/var/opt/jfrog/artifactory \
+  releases-docker.jfrog.io/jfrog/artifactory-oss:latest</code></pre>
+
+          <p>
+            This is enough to test the UI, create repositories, push test artifacts, and understand the workflow before doing a larger installation.
+          </p>
+
+          <h3>Option 2: Kubernetes / production deployment</h3>
+
+          <p>
+            In production, most teams run JFrog in Kubernetes or via a managed platform. This gives better scaling, persistence, backups, and operational controls.
+          </p>
+
+          <p>Typical production concerns:</p>
+          <ul>
+            <li>persistent volumes for Artifactory data</li>
+            <li>network policies and ingress rules</li>
+            <li>identity and access management</li>
+            <li>backups and disaster recovery</li>
+            <li>separate dev / staging / prod instances</li>
+          </ul>
+
+          <h3>Recommended first setup</h3>
+
+          <p>
+            Start with a small but realistic structure:
+          </p>
+
+          <ul>
+            <li>one Artifactory instance</li>
+            <li>one local repo per ecosystem</li>
+            <li>one remote repo per upstream</li>
+            <li>one virtual repo per team or product line</li>
+            <li>role-based access control enabled</li>
+            <li>one artifact promotion flow from dev to release</li>
+          </ul>
+
+          <h2>How to use JFrog properly</h2>
+
+          <p>
+            The most common mistake teams make with JFrog is treating it as a passive storage bucket. It is much more useful when used as an active part of the delivery workflow.
+          </p>
+
+          <h3>Use repositories by purpose</h3>
+
+          <p>
+            Keep artifact usage explicit. Don’t dump everything into one repo. Use consistent repo names based on package type and lifecycle stage.
+          </p>
+
+          <p>Example pattern:</p>
+
+          <ul>
+            <li>docker-dev</li>
+            <li>docker-staging</li>
+            <li>docker-prod</li>
+            <li>maven-release</li>
+            <li>helm-prod</li>
+            <li>generic-terraform</li>
+          </ul>
+
+          <p>
+            This helps ensure that environments pull only the correct artifact classes and that artifacts are not accidentally promoted or reused across stages.
+          </p>
+
+          <h3>Promote immutable artifacts</h3>
+
+          <p>
+            The best practice is to promote an immutable build artifact from one repository to the next. In other words, once it is built and stored, you should promote that version rather than rebuild it again in another environment.
+          </p>
+
+          <p>
+            This is critical because it preserves the exact build, dependency set, and binary that was validated in earlier stages.
+          </p>
+
+          <h3>Use CI/CD to push artifacts, not humans</h3>
+
+          <p>
+            Developers should not be manually uploading artifacts into production repositories. Build pipelines should own the publishing process, and deployment pipelines should read only from those repositories.
+          </p>
+
+          <p>
+            This reduces human error and creates consistent traceability in audit processes.
+          </p>
+
+          <h3>Use access control as a product decision</h3>
+
+          <p>
+            JFrog can enforce who can push, read, or promote artifacts. This is not just security theater; it is how you prevent accidental cross-environment contamination and enable clean ownership boundaries.
+          </p>
+
+          <h3>Keep metadata and retention in mind</h3>
+
+          <p>
+            Artifact systems can become expensive quickly if retention policies are not defined. You need rules for cleanup, old-version retention, and release lifecycle management.
+          </p>
+
+          <h2>Common repository patterns</h2>
+
+          <p>
+            In teams with multiple services, the most common pattern is to split by ecosystem and pipeline stage. A common structure looks like this:
+          </p>
+
+          <pre><code class="language-bash">docker-local
+maven-local
+npm-local
+helm-local
+generic-local
+
+remote-dockerhub
+remote-maven-central
+remote-npmjs
+remote-pypi
+
+virtual-docker
+virtual-maven
+virtual-python</code></pre>
+
+          <p>
+            That setup gives you usable defaults while keeping complexity manageable.
+          </p>
+
+          <h2>What is JFrog Xray?</h2>
+
+          <p>
+            <strong>JFrog Xray</strong> is JFrog’s security and compliance scanning layer. It is designed to analyze the artifacts stored in Artifactory and assess them for vulnerabilities, license issues, and policy violations.
+          </p>
+
+          <p>
+            In simple terms, Xray answers this question: “Is this artifact safe to release?”
+          </p>
+
+          <p>
+            It works by scanning package metadata, dependency trees, and known vulnerability databases. If a package is vulnerable, Xray can flag it, block promotion, or generate policy-based enforcement rules.
+          </p>
+
+          <p>
+            This is especially valuable when your build pipeline includes:
+          </p>
+
+          <ul>
+            <li>docker images with vulnerable base layers</li>
+            <li>npm or Python packages with known CVEs</li>
+            <li>custom binaries with transitive dependencies</li>
+            <li>libraries that fail compliance policy checks</li>
+          </ul>
+
+          <p>
+            Xray is one of the big reasons JFrog becomes much more than a registry. It brings security policy directly into the artifact lifecycle.
+          </p>
+
+          <h3>Why Xray matters</h3>
+
+          <p>
+            Most organizations do not have a clean dependency story by default. They build containers, install packages, and ship them without knowing what is transitively inside. Xray helps to close that gap and make software supply chain security a visible engineering concern.
+          </p>
+
+          <p>
+            With Xray, you can:
+          </p>
+
+          <ul>
+            <li>scan container images before release</li>
+            <li>scan package dependencies for known CVEs</li>
+            <li>enforce “no critical vulnerabilities” policies</li>
+            <li>audit what was shipped in a given release</li>
+            <li>block artifact promotion when policy checks fail</li>
+          </ul>
+
+          <h2>JFrog Xray in a real pipeline</h2>
+
+          <p>
+            A realistic setup usually looks like this:
+          </p>
+
+          <ol>
+            <li>CI builds the app and pushes the artifact to JFrog</li>
+            <li>Xray scans the artifact and dependencies</li>
+            <li>If vulnerabilities are above the policy threshold, the build fails</li>
+            <li>Only clean artifacts are promoted to staging or production repositories</li>
+            <li>Deployment retrieves the approved build from Artifactory</li>
+          </ol>
+
+          <p>
+            That is the real value of Xray: it turns software supply chain security into a part of the delivery process, not a separate manual checklist.
+          </p>
+
+          <h2>What to remember</h2>
+
+          <p>
+            JFrog is not just for package storage. It is a delivery control plane. It gives teams a trustworthy place to store built artifacts,
+            manage repository lifecycles, and enforce policies before release.
+          </p>
+
+          <p>
+            If you are operating in a multi-service environment with Docker, Maven, Helm, npm, or Python, JFrog is one of the strongest ways to standardize artifact management and improve application delivery reliability.
+          </p>
+
+          <p>
+            If you care about deployment safety, reproducibility, controlled promotion, and security scanning, JFrog is worth integrating into the platform early.
+          </p>
+
+          <h3>Further reading</h3>
+          <ul>
+            <li><a href="https://jfrog.com/artifactory/" target="_blank" rel="noopener">JFrog Artifactory</a></li>
+            <li><a href="https://jfrog.com/xray/" target="_blank" rel="noopener">JFrog Xray</a></li>
+            <li><a href="https://docs.jfrog.io/" target="_blank" rel="noopener">JFrog Documentation</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <nav class="post-navigation">
+      <div class="prev-post">
+        <a href="/posts/">← Back to Posts</a>
+      </div>
+      <div class="next-post"></div>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <a href="/" class="link footer__link">Back to Home</a>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: true });</script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script>
+    Prism.plugins.autoloader.languages_path = 'https://cdn.jsdelivr.net/npm/prismjs@1/components/';
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const bodyEl = document.querySelector('.post-body');
+      if (bodyEl) {
+        const text = bodyEl.innerText || '';
+        const words = text.trim().split(/\s+/).length;
+        const minutes = Math.ceil(words / 200);
+        const rt = document.getElementById('read-time');
+        if (rt) rt.innerText = `⏱️ Estimated read: ${minutes} min`;
+      }
+
+      const toc = document.getElementById('toc-inline');
+      if (toc && bodyEl) {
+        const headers = bodyEl.querySelectorAll('h2, h3');
+        let html = '<h3>📑 Table of Contents</h3><ul>';
+        headers.forEach((h) => {
+          const id = h.innerText.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          h.id = id;
+          const indent = h.tagName === 'H3' ? '1rem' : '0';
+          html += `<li style="margin-left:${indent}"><a href="#${id}">${h.innerText}</a></li>`;
+        });
+        html += '</ul>';
+        toc.innerHTML = html;
+      }
+
+      const lightLink = document.getElementById('prism-light');
+      const darkLink = document.getElementById('prism-dark');
+
+      function syncPrismTheme() {
+        const isDark = document.body.classList.contains('dark');
+        if (isDark) {
+          if (darkLink) darkLink.disabled = false;
+          if (lightLink) lightLink.disabled = true;
+        } else {
+          if (darkLink) darkLink.disabled = true;
+          if (lightLink) lightLink.disabled = false;
+        }
+      }
+
+      syncPrismTheme();
+      const themeBtn = document.getElementById('themeToggle');
+      themeBtn?.addEventListener('click', () => setTimeout(syncPrismTheme, 0));
+    });
+  </script>
+</body>
+</html>

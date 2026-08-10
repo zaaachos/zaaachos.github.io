@@ -7,7 +7,7 @@
 
   <!-- SEO -->
   <meta name="description"
-        content="Complete guide on securing RabbitMQ with TLS and Mutual TLS (mTLS), including certificate generation, Celery configuration, Docker setup, and production-ready best practices.">
+        content="A practical production guide for securing RabbitMQ and Celery with TLS and mTLS, including certificate setup, Docker deployment, service identity, and operational hardening.">
 
   <!-- OpenGraph / Twitter -->
   <meta property="og:title" content="Securing RabbitMQ with TLS & Mutual TLS (mTLS)" />
@@ -33,7 +33,7 @@
   <link id="prism-dark" rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-okaidia.css" disabled>
 
-  <title>Securing RabbitMQ and Celery with TLS & Mutual TLS — Giorgos Zachariadis</title>
+  <title>Securing RabbitMQ and Celery with TLS & mTLS in Production — Giorgos Zachariadis</title>
 
   <!-- Extra styles for TOC + read time (move to CSS file if you want) -->
   <style>
@@ -73,7 +73,7 @@
         <img src="/assets/rabbit_mq_tls.png" alt="RabbitMQ TLS Architecture" class="post-featured-image">
 
         <header class="post-header">
-          <h1>Securing RabbitMQ and Celery with TLS/SSL (mTLS) — A Complete Guide</h1>
+          <h1>Securing RabbitMQ and Celery with TLS and mTLS in a Production Setup</h1>
           <div class="post-meta">
             <time datetime="2025-11-15">November 15, 2025</time>
             <div id="read-time" class="read-time"></div>
@@ -95,30 +95,57 @@
         <div class="post-body">
 
           <p>
-            Messaging systems are foundational components of modern distributed architectures. Whether you're running
-            asynchronous workloads, orchestrating microservices, or building event-driven systems, your message broker
-            becomes the communication backbone. And like every critical infrastructure component, it must be
-            secured properly.
+            In most real systems, RabbitMQ is not a small utility service. It is the backbone of asynchronous work,
+            background jobs, event processing, and orchestration between services. Once traffic grows beyond a single
+            local deployment, encryption and identity become part of the architecture, not a nice-to-have extra.
           </p>
 
           <p>
-            RabbitMQ is one of the most widely adopted brokers in production environments. This guide walks through securing it
-            using <strong>TLS encryption</strong> and <strong>Mutual TLS (mTLS)</strong> — both essential for protecting
-            data-in-transit and verifying client identity. We will also configure <strong>Celery</strong>, the most popular
-            Python task queue, so workers authenticate using certificates rather than passwords.
+            This is the setup I ended up using when we needed a secure, reproducible RabbitMQ + Celery deployment in a
+            containerized environment. The goal was simple: keep the system production-ready, reduce operational risk,
+            and move away from plaintext traffic and password-based trust for internal services.
           </p>
 
-          <h2>🧠 Why TLS Matters for RabbitMQ</h2>
+          <p>
+            The design below focuses on <strong>TLS</strong> for encryption and <strong>mTLS</strong> for mutual authentication,
+            which lets RabbitMQ verify the identity of each Celery worker before accepting a connection. That is the kind of
+            setup you want when the broker sits between critical internal services rather than being treated as a local dev dependency.
+          </p>
+
+          <h2>System Context and Requirements</h2>
+
+          <p>
+            Before getting into certificates and config files, it helps to frame the actual problem we were solving.
+            In a production stack, RabbitMQ usually sits in the middle of multiple services, workers, and background jobs.
+            If those connections are left unsecured, the broker becomes a single point of exposure for credentials, payloads,
+            and internal metadata.
+          </p>
+
+          <p>Our design goals were:</p>
+          <ul>
+            <li>Encrypt all broker traffic in transit</li>
+            <li>Verify the broker identity from the client side</li>
+            <li>Verify the client identity from the broker side</li>
+            <li>Keep the setup repeatable with Docker and version-controlled config</li>
+            <li>Reduce reliance on password-based trust for internal workloads</li>
+          </ul>
+
+          <p>
+            That is the real-world reason TLS and mTLS matter: they turn the broker from a convenience service into a
+            trusted infrastructure component.
+          </p>
+
+          <h2>Why TLS Matters for RabbitMQ</h2>
 
           <p>
             RabbitMQ is a powerful message broker that helps decouple services and scale applications, but
-            <strong>by default it transmits data in plaintext</strong>.
-            This means <strong>credentials, messages, and metadata can be intercepted</strong> over the network if encryption is not enabled.
+            <strong>by default it can transmit data in plaintext</strong>.
+            In production, that creates risks around message interception, credential leakage, and weak trust boundaries.
           </p>
 
-          <p>That’s where <strong>TLS (Transport Layer Security)</strong> comes in.</p>
+          <p>That is where <strong>TLS (Transport Layer Security)</strong> comes in.</p>
 
-          <h3>🛡️ What Are TLS and SSL?</h3>
+          <h3>What Are TLS and SSL?</h3>
 
           <p>
             <strong>TLS</strong> is the modern protocol used to secure data traveling across networks.
@@ -138,7 +165,7 @@
               alt="TLS SSL Diagram"
               style="width:100%; border-radius:12px; margin:1.5rem 0;">
 
-          <h2>🛡️ TLS vs mTLS — What’s the Difference?</h2>
+          <h2>TLS vs mTLS — What We Chose</h2>
 
           <p><strong>TLS</strong> encrypts traffic and authenticates the server. <strong>mTLS</strong> (Mutual TLS) authenticates both parties.</p>
 
@@ -169,7 +196,7 @@
 
           <p><strong>We choose mTLS</strong> because it ensures only trusted workloads can communicate with RabbitMQ.</p>
 
-          <h2>1. What Is RabbitMQ?</h2>
+          <h2>1. RabbitMQ in a Real Deployment</h2>
 
           <p>
             RabbitMQ is a high-performance message broker implementing AMQP. It enables asynchronous communication between
@@ -187,7 +214,7 @@
 
           <p>Because it connects many services, it becomes a high-value security target — TLS/mTLS is essential.</p>
 
-          <h2>2. What Is Celery and Why Does It Use RabbitMQ?</h2>
+          <h2>2. Why Celery Fits This Pattern</h2>
 
           <p>
             Celery is Python’s most popular distributed task queue, enabling:
@@ -205,7 +232,7 @@
             Celery workers maintain persistent connections to RabbitMQ — so securing the broker is mandatory.
           </p>
 
-          <h2>4. Understanding Certificates</h2>
+          <h2>3. Certificate Model and Trust Boundaries</h2>
 
           <p>RabbitMQ requires three types of certificates:</p>
           <ul>
@@ -214,7 +241,7 @@
             <li><strong>Client Certificate</strong> — identifies Celery workers</li>
           </ul>
 
-          <h2>5. Prerequisites</h2>
+          <h2>4. Prerequisites and Local Layout</h2>
 
           <p>
 Before generating or configuring any certificates, make sure you have
@@ -369,7 +396,7 @@ Docker will then mount this folder into the container at runtime:
 </p>
 
 
-          <h2>7. Configuring RabbitMQ for TLS &amp; mTLS</h2>
+          <h2>5. Configuring RabbitMQ for TLS &amp; mTLS</h2>
 
 <p>
 RabbitMQ is configured via an external <code>rabbitmq.conf</code> file that we mount into
@@ -425,7 +452,7 @@ RabbitMQ then uses the Common Name (CN) from the client certificate as the usern
 which is required for mTLS authentication to function properly. <a href="https://www.rabbitmq.com/docs/access-control#mechanisms">[link]</a>
 </p>
 
-          <h2>8. Enable Authentication Plugin</h2>
+          <h2>6. Enabling the SSL Authentication Plugin</h2>
 
 <p>
 Enabling RabbitMQ’s SSL authentication plugin (<code>rabbitmq_auth_mechanism_ssl</code>) is
@@ -481,7 +508,7 @@ corresponding RabbitMQ user, enabling secure and seamless mTLS authentication.
 
 
 
-          <h2>9. Create User Matching Client Certificate CN</h2>
+          <h2>7. Creating the Service Identity</h2>
 
 <p>
 For mTLS to work, RabbitMQ must have a user whose username matches the
@@ -554,7 +581,7 @@ via definitions.json.
   }
 </code></pre>
 
-          <h2>🐳 Dockerfile for TLS-enabled RabbitMQ</h2>
+          <h2>8. Dockerfile for a TLS-enabled RabbitMQ Service</h2>
 
 <p>
 To make RabbitMQ fully TLS-enabled inside Docker, we bake the certificates, the
@@ -601,7 +628,7 @@ EXPOSE 5671 15671
 CMD ["rabbitmq-server"]
 </code></pre>
 
-          <h2>🐋 docker-compose.yml</h2>
+          <h2>9. Docker Compose Wiring</h2>
 
 <p>
 Using <code>docker-compose</code> makes it easy to run a fully TLS-enabled RabbitMQ broker locally or
@@ -625,7 +652,7 @@ services:
       - "15671:15671"
 </code></pre>
 
-          <h2>10. Celery Configuration (TLS + mTLS)</h2>
+          <h2>10. Celery Worker Configuration (TLS + mTLS)</h2>
 
 <p>
 Celery connects to RabbitMQ over AMQP, which means every worker maintains a persistent TCP connection.
@@ -691,7 +718,7 @@ if _name_ == "_main_":
 
           <pre><code class="language-bash">celery -A my_celery_app worker -l info</code></pre>
 
-         <h2>11. Testing TLS &amp; mTLS</h2>
+         <h2>11. Verification and Handshake Checks</h2>
 
 <p>
 Before connecting Celery or any application, it is highly recommended to test the TLS handshake manually
@@ -716,7 +743,7 @@ The command below performs a full TLS handshake using your CA, client certificat
   -key celery-certs/client_key.pem
 </code></pre>
 
-          <h2>12. Architecture Diagrams</h2>
+          <h2>12. Architecture View</h2>
 
 <h3>RabbitMQ with TLS (Encrypted Connection)</h3>
 <div class="mermaid">
@@ -770,7 +797,7 @@ This ensures that only trusted applications can connect to RabbitMQ.
 </p>
 
 
-          <h2>13. Troubleshooting</h2>
+          <h2>13. Operational Troubleshooting</h2>
 
           <table>
             <tr><th>Error</th><th>Meaning</th><th>Fix</th></tr>
@@ -780,7 +807,7 @@ This ensures that only trusted applications can connect to RabbitMQ.
             <tr><td>Permission denied</td><td>Key unreadable</td><td>chmod 600 key files</td></tr>
           </table>
 
-          <h2>14. Security Best Practices</h2>
+          <h2>14. Production Hardening Checklist</h2>
 
 <ul>
   <li><strong>Disable port 5672</strong> (unencrypted AMQP) to enforce TLS-only communication.</li>
