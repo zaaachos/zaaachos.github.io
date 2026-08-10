@@ -18,7 +18,3 @@ To view my portfolio, simply visit my [website](https://zaaachos.github.io/).
 - **Project Showcase:** Browse through my projects to see what I've been working on.
 - **Skills Display:** Learn about my technical skills and expertise.
 - **Contact Information:** Find out how to get in touch with me for collaboration or inquiries.
-
-## Acknowledgements
-
-The template of this portfolio was heavily inspired by [Raj Shekhar](https://github.com/rajshekhar26/cleanfolio-minimal)
